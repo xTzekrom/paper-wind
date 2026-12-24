@@ -15,7 +15,6 @@
   }
   canvas { display: block; width: 100vw; height: 100vh; }
 
-  /* HUD & Overlays */
   #ui {
     position: fixed; inset: 0; pointer-events: none;
     display: flex; flex-direction: column; justify-content: space-between;
@@ -25,42 +24,41 @@
     display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
   }
   .pill {
-    background: rgba(20, 12, 38, 0.65);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 215, 130, 0.25);
+    background: rgba(18, 10, 32, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 209, 102, 0.35);
     border-radius: 16px;
     padding: 8px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
   }
-  .mission-box { font-size: 12px; color: #ffd166; font-weight: 700; }
+  .mission-box { font-size: 11px; color: #ffd166; font-weight: 800; letter-spacing: 0.5px; }
   .mission-prog { font-size: 16px; font-weight: 900; color: #fff; margin-top: 2px; }
   .coins-txt { font-size: 15px; font-weight: 800; color: #ffd166; }
 
-  /* Nitro Button */
   #nitroBtn {
     pointer-events: auto;
     align-self: flex-end;
-    width: 68px; height: 68px; border-radius: 50%;
+    width: 72px; height: 72px; border-radius: 50%;
     border: 2px solid #4cc9f0;
-    background: radial-gradient(circle, rgba(76,201,240,0.45), rgba(16,12,36,0.85));
+    background: radial-gradient(circle, rgba(76,201,240,0.5), rgba(16,12,36,0.9));
     color: #fff; font-weight: 900; font-size: 12px;
-    box-shadow: 0 0 20px rgba(76,201,240,0.5);
+    box-shadow: 0 0 24px rgba(76,201,240,0.6);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     cursor: pointer;
   }
   #nitroBtn:active { transform: scale(0.92); }
 
-  /* Screens */
   .screen {
     pointer-events: auto;
     margin: auto;
     width: 100%; max-width: 390px;
-    background: rgba(18, 12, 36, 0.9);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 209, 102, 0.24);
+    background: rgba(18, 11, 34, 0.92);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 209, 102, 0.3);
     border-radius: 26px;
     padding: 22px 18px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.8);
     max-height: 86vh; overflow-y: auto;
   }
   .hidden { display: none !important; }
@@ -70,24 +68,23 @@
     background: linear-gradient(135deg, #fff 15%, #ffd166 55%, #ff7b54 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .tagline { font-size: 12px; color: #d0c8e8; margin: 4px 0 18px; }
+  .tagline { font-size: 12px; color: #d5cde8; margin: 4px 0 16px; }
 
   .btn-main {
     width: 100%; padding: 14px; margin-bottom: 10px;
     border: none; border-radius: 16px;
     background: linear-gradient(135deg, #ff7b54, #ffb26b);
     color: #1a1026; font-size: 17px; font-weight: 900;
-    cursor: pointer; box-shadow: 0 8px 24px rgba(255,123,84,0.4);
+    cursor: pointer; box-shadow: 0 8px 24px rgba(255,123,84,0.45);
   }
   .btn-sec {
     width: 100%; padding: 12px; margin-bottom: 10px;
-    border: 1px solid rgba(255,255,255,0.18); border-radius: 14px;
-    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 14px;
+    background: rgba(255,255,255,0.08);
     color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
   }
   .btn-main:active, .btn-sec:active { transform: scale(0.97); }
 
-  /* Season & Level Grid */
   .season-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .tab {
     flex: 1; padding: 8px; border-radius: 12px; font-size: 12px; font-weight: 800;
@@ -97,72 +94,74 @@
   .tab.active { background: #ffd166; color: #1a1026; }
   .lvl-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-    max-height: 260px; overflow-y: auto; padding: 4px; margin-bottom: 14px;
+    max-height: 250px; overflow-y: auto; padding: 4px; margin-bottom: 14px;
   }
   .lvl-cell {
     aspect-ratio: 1; border-radius: 12px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-weight: 900; font-size: 14px; cursor: pointer;
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,215,130,0.3);
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,215,130,0.35);
     color: #fff;
   }
-  .lvl-cell.locked { opacity: 0.35; cursor: not-allowed; border-color: rgba(255,255,255,0.1); }
+  .lvl-cell.locked { opacity: 0.35; cursor: not-allowed; }
   .lvl-cell.done { background: rgba(76, 201, 240, 0.25); border-color: #4cc9f0; }
 
-  /* Slingshot Pull Meter */
   #pullPrompt {
     position: fixed; bottom: 18%; left: 50%; transform: translateX(-50%);
-    background: rgba(18, 12, 36, 0.8); border: 1px solid #ffd166;
-    padding: 10px 18px; border-radius: 20px; text-align: center;
+    background: rgba(18, 12, 36, 0.88); border: 1px solid #ffd166;
+    padding: 12px 20px; border-radius: 20px; text-align: center;
     font-size: 13px; font-weight: 800; color: #ffd166;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   }
   .meter-bar {
-    width: 160px; height: 8px; background: rgba(255,255,255,0.15);
+    width: 170px; height: 8px; background: rgba(255,255,255,0.15);
     border-radius: 6px; margin: 6px auto 0; overflow: hidden;
   }
   #meterFill { width: 0%; height: 100%; background: linear-gradient(90deg, #4cc9f0, #ffd166, #ff595e); }
 
   .setting-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 14px;
+  }
+  .controls-tip {
+    font-size: 11px; color: rgba(255,255,255,0.8); text-align: center;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
   }
 </style>
 </head>
 <body>
 
 <div id="ui">
-  <!-- Active Gameplay HUD -->
   <div class="hud-top hidden" id="hudBar">
     <div class="pill">
       <div class="mission-box" id="missionTitle">LEVEL 1 MISSION</div>
-      <div class="mission-prog" id="missionProg">Coins: 0 / 10</div>
+      <div class="mission-prog" id="missionProg">Coins: 0 / 8</div>
     </div>
     <div class="pill" style="text-align:right">
       <div class="coins-txt" id="hudCoins">🪙 0</div>
-      <div style="font-size:11px;color:#4cc9f0" id="hudNitro">NITRO 100%</div>
+      <div style="font-size:11px;color:#4cc9f0;font-weight:700" id="hudNitro">NITRO 100%</div>
     </div>
   </div>
 
-  <!-- Slingshot Pull Guide -->
   <div id="pullPrompt" class="hidden">
-    DRAG BACK & RELEASE TO LAUNCH!
+    DRAG DOWN & RELEASE TO LAUNCH!
     <div class="meter-bar"><div id="meterFill"></div></div>
   </div>
 
-  <!-- 1. HOME SCREEN -->
+  <!-- HOME SCREEN -->
   <div class="screen" id="homeScreen">
     <h1>PAPER WIND</h1>
     <div class="tagline">Ancient Bharat Sky Odyssey • 50 Levels Per Season</div>
-    <div style="margin-bottom:14px;color:#ffd166;font-weight:800" id="homeCoins">🪙 0</div>
+    <div style="margin-bottom:14px;color:#ffd166;font-weight:800" id="homeCoins">🪙 50</div>
     <button class="btn-main" id="playNowBtn">PLAY NOW</button>
     <button class="btn-sec" id="openUpgradesBtn">GLIDER UPGRADES</button>
     <button class="btn-sec" id="openSettingsBtn">SETTINGS</button>
   </div>
 
-  <!-- 2. SEASON & LEVEL SELECT -->
+  <!-- SEASON & LEVEL SELECT -->
   <div class="screen hidden" id="levelScreen">
     <h1 style="font-size:24px">SELECT LEVEL</h1>
-    <div class="tagline" id="seasonDesc">Season 1: Golden Temples (50 Levels)</div>
+    <div class="tagline" id="seasonDesc">Season 1: Golden Ghats & Temples</div>
     <div class="season-tabs">
       <button class="tab active" id="tabS1">Season 1 (1-50)</button>
       <button class="tab" id="tabS2">Season 2 🔒</button>
@@ -171,17 +170,17 @@
     <button class="btn-sec" id="backHomeFromLvl">BACK</button>
   </div>
 
-  <!-- 3. UPGRADES SCREEN -->
+  <!-- UPGRADES -->
   <div class="screen hidden" id="upgradeScreen">
     <h1 style="font-size:24px">GLIDER HANGAR</h1>
-    <div class="tagline">Upgrade slingshot launch, wings & nitro</div>
+    <div class="tagline">Upgrade launch power, wing glide & nitro</div>
     <button class="btn-sec" id="upgSling">Slingshot Power (Lv 1) — 🪙 30</button>
-    <button class="btn-sec" id="upgWing">Glide Lift & Control (Lv 1) — 🪙 30</button>
-    <button class="btn-sec" id="upgNitro">Nitro Capacity (Lv 1) — 🪙 30</button>
+    <button class="btn-sec" id="upgWing">Glide Lift & Turn (Lv 1) — 🪙 30</button>
+    <button class="btn-sec" id="upgNitro">Nitro Tank (Lv 1) — 🪙 30</button>
     <button class="btn-main" id="backHomeFromUpg">DONE</button>
   </div>
 
-  <!-- 4. SETTINGS SCREEN -->
+  <!-- SETTINGS -->
   <div class="screen hidden" id="settingsScreen">
     <h1 style="font-size:24px">SETTINGS</h1>
     <div class="setting-row">
@@ -189,7 +188,7 @@
       <button class="tab" style="flex:0 0 80px" id="toggleSound">ON</button>
     </div>
     <div class="setting-row">
-      <span>Turn Sensitivity</span>
+      <span>Left/Right Turn Speed</span>
       <input type="range" id="sensSlider" min="1" max="3" step="0.5" value="2">
     </div>
     <div style="margin-top:16px">
@@ -197,7 +196,7 @@
     </div>
   </div>
 
-  <!-- 5. LEVEL COMPLETE / CRASH OVERLAY -->
+  <!-- RESULT OVERLAY -->
   <div class="screen hidden" id="resultScreen">
     <h1 id="resTitle">LEVEL COMPLETE!</h1>
     <div class="tagline" id="resSub">Temple Gate Reached!</div>
@@ -207,24 +206,21 @@
     <button class="btn-sec" id="menuFromResBtn">LEVEL MAP</button>
   </div>
 
-  <button id="nitroBtn" class="hidden">NITRO<br><span style="font-size:10px">BOOST</span></button>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div class="controls-tip" id="controlsTip">HOLD = GLIDE UP • RELEASE = DIVE • SLIDE LEFT/RIGHT = STEER</div>
+    <button id="nitroBtn" class="hidden">NITRO<br><span style="font-size:10px">BOOST</span></button>
+  </div>
 </div>
 
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
-// Persistent Save
-let save = JSON.parse(localStorage.getItem('bharatPaperWind')) || {
-  coins: 50,
-  unlockedLvl: 1, // 1..50 for S1, 51..100 for S2
-  slingLvl: 1,
-  wingLvl: 1,
-  nitroLvl: 1,
-  sound: true,
-  sens: 2
+// Save State
+let save = JSON.parse(localStorage.getItem('bharatPaperWindV2')) || {
+  coins: 50, unlockedLvl: 1, slingLvl: 1, wingLvl: 1, nitroLvl: 1, sound: true, sens: 2
 };
-function saveGame() { localStorage.setItem('bharatPaperWind', JSON.stringify(save)); }
+function saveGame() { localStorage.setItem('bharatPaperWindV2', JSON.stringify(save)); }
 
-// Audio Synth
+// Sound Synth
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let actx;
 function playTone(freq, type, dur, vol = 0.07) {
@@ -240,12 +236,57 @@ function playTone(freq, type, dur, vol = 0.07) {
   } catch(e) {}
 }
 
-// Three.js Scene (Ancient Bharat Golden Sunset)
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x2d163b);
-scene.fog = new THREE.FogExp2(0xe07a4f, 0.0072);
+// Procedural Textures for Richer Visuals
+function makeSandstoneTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#8c4a32';
+  ctx.fillRect(0, 0, 128, 128);
+  for (let y = 0; y < 128; y += 16) {
+    ctx.fillStyle = y % 32 === 0 ? '#753924' : '#9e563b';
+    ctx.fillRect(0, y, 128, 14);
+    ctx.fillStyle = '#4a2113';
+    ctx.fillRect(0, y + 14, 128, 2);
+    for (let x = (y % 32 === 0 ? 0 : 16); x < 128; x += 32) {
+      ctx.fillRect(x, y, 2, 16);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 3);
+  return tex;
+}
 
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 260);
+function makeWaterTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 128, 0);
+  g.addColorStop(0, '#133b5c');
+  g.addColorStop(0.5, '#1e5f74');
+  g.addColorStop(1, '#133b5c');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillStyle = 'rgba(255, 209, 102, 0.22)';
+  for (let i = 0; i < 18; i++) {
+    ctx.fillRect(Math.random() * 110, Math.random() * 124, 16, 2);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 30);
+  return tex;
+}
+
+const stoneTex = makeSandstoneTexture();
+const waterTex = makeWaterTexture();
+
+// Three.js Scene
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a1438);
+scene.fog = new THREE.FogExp2(0xd96b43, 0.0065);
+
+const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.1, 300);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -257,189 +298,231 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Warm Indian Sunset Lighting
-scene.add(new THREE.HemisphereLight(0xffe0b2, 0x261438, 1.4));
-const sun = new THREE.DirectionalLight(0xffb74d, 2.3);
-sun.position.set(30, 55, -80);
-scene.add(sun);
+// Warm Sunset & Rim Lighting
+scene.add(new THREE.HemisphereLight(0xffe5b4, 0x2b173d, 1.5));
+const sunLight = new THREE.DirectionalLight(0xffb347, 2.5);
+sunLight.position.set(25, 60, -100);
+scene.add(sunLight);
 
+// Glowing Sunset Sun + Halo
 const sunDisc = new THREE.Mesh(
-  new THREE.SphereGeometry(22, 24, 24),
+  new THREE.SphereGeometry(24, 24, 24),
   new THREE.MeshBasicMaterial({ color: 0xffe082 })
 );
-sunDisc.position.set(0, 32, -190);
+sunDisc.position.set(0, 36, -220);
 scene.add(sunDisc);
 
-// Sacred River / Valley Floor
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(400, 600),
-  new THREE.MeshStandardMaterial({ color: 0x1c1230, roughness: 0.85 })
-);
-floor.rotation.x = -Math.PI / 2;
-floor.position.set(0, 0, -200);
-scene.add(floor);
+// Distant Mountain Silhouettes
+for (let i = -4; i <= 4; i++) {
+  const m = new THREE.Mesh(
+    new THREE.ConeGeometry(45 + Math.abs(i)*10, 55 + (i%2)*18, 5),
+    new THREE.MeshBasicMaterial({ color: 0x3b1c47 })
+  );
+  m.position.set(i * 55, 22, -210);
+  scene.add(m);
+}
 
-// 3D Paper Glider (Center-Aligned View)
+// Sacred River & Stepped Stone Ghats
+const river = new THREE.Mesh(
+  new THREE.PlaneGeometry(36, 1200),
+  new THREE.MeshStandardMaterial({ map: waterTex, roughness: 0.25, metalness: 0.6 })
+);
+river.rotation.x = -Math.PI / 2;
+river.position.set(0, 0, -500);
+scene.add(river);
+
+// Left & Right Stepped Stone Banks (Ghats)
+[-26, 26].forEach(bankX => {
+  for (let step = 0; step < 3; step++) {
+    const ghat = new THREE.Mesh(
+      new THREE.BoxGeometry(18 - step * 3, 1.5 + step * 1.5, 1200),
+      new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.8 })
+    );
+    ghat.position.set(bankX + (bankX > 0 ? step * 1.5 : -step * 1.5), (step * 0.75), -500);
+    scene.add(ghat);
+  }
+});
+
+// 3D Origami Glider with Golden Trail
 const glider = new THREE.Group();
 const pMat = new THREE.MeshStandardMaterial({
-  color: 0xffffff, emissive: 0x332211, emissiveIntensity: 0.25,
-  roughness: 0.3, side: THREE.DoubleSide
+  color: 0xffffff, emissive: 0xff9e6d, emissiveIntensity: 0.2, roughness: 0.25, side: THREE.DoubleSide
 });
+const foldMat = new THREE.MeshStandardMaterial({
+  color: 0xe2e8f0, roughness: 0.4, side: THREE.DoubleSide
+});
+
 const wingL = new THREE.BufferGeometry();
 wingL.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-  0, 0, -1.6,  -1.45, 0.14, 1.1,  -0.22, -0.05, 1.0
+  0, 0, -1.7,  -1.55, 0.16, 1.15,  -0.25, -0.05, 1.05
 ]), 3));
 wingL.computeVertexNormals();
 
 const wingR = new THREE.BufferGeometry();
 wingR.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-  0, 0, -1.6,  0.22, -0.05, 1.0,  1.45, 0.14, 1.1
+  0, 0, -1.7,  0.25, -0.05, 1.05,  1.55, 0.16, 1.15
 ]), 3));
 wingR.computeVertexNormals();
 
 const keel = new THREE.BufferGeometry();
 keel.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-  0, 0, -1.6,  0, -0.45, 1.0,  -0.22, -0.05, 1.0,
-  0, 0, -1.6,  0.22, -0.05, 1.0,  0, -0.45, 1.0
+  0, 0, -1.7,  0, -0.48, 1.05,  -0.25, -0.05, 1.05,
+  0, 0, -1.7,  0.25, -0.05, 1.05,  0, -0.48, 1.05
 ]), 3));
 keel.computeVertexNormals();
 
-glider.add(new THREE.Mesh(wingL, pMat), new THREE.Mesh(wingR, pMat), new THREE.Mesh(keel, pMat));
+glider.add(new THREE.Mesh(wingL, pMat), new THREE.Mesh(wingR, pMat), new THREE.Mesh(keel, foldMat));
 const rim = new THREE.Line(
   new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-1.45, 0.14, 1.1), new THREE.Vector3(0, 0, -1.6), new THREE.Vector3(1.45, 0.14, 1.1)
+    new THREE.Vector3(-1.55, 0.16, 1.15), new THREE.Vector3(0, 0, -1.7), new THREE.Vector3(1.55, 0.16, 1.15)
   ]),
   new THREE.LineBasicMaterial({ color: 0xffd166 })
 );
 glider.add(rim);
 scene.add(glider);
 
-// Slingshot Launch Pillar
-const launchTower = new THREE.Mesh(
-  new THREE.BoxGeometry(4, 12, 4),
-  new THREE.MeshStandardMaterial({ color: 0x4a2c40 })
+// Launch Watchtower
+const tower = new THREE.Mesh(
+  new THREE.CylinderGeometry(2.4, 3.2, 13, 8),
+  new THREE.MeshStandardMaterial({ map: stoneTex })
 );
-launchTower.position.set(0, 6, 0);
-scene.add(launchTower);
+tower.position.set(0, 6.5, 0);
+scene.add(tower);
 
-// Procedural Ancient Indian Temple Builder
+// Detailed Ancient Temple Builder
 function createTemple(x, z, scale = 1) {
   const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5c3444, roughness: 0.7 });
-  const goldMat = new THREE.MeshBasicMaterial({ color: 0xffca3a });
+  const mat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.7 });
+  const gold = new THREE.MeshBasicMaterial({ color: 0xffd166 });
 
-  // Stepped Base (Mandapa)
-  const base = new THREE.Mesh(new THREE.BoxGeometry(7 * scale, 4 * scale, 7 * scale), stoneMat);
-  base.position.y = 2 * scale;
+  // Plinth + Pillars
+  const base = new THREE.Mesh(new THREE.BoxGeometry(7.5 * scale, 3.5 * scale, 7.5 * scale), mat);
+  base.position.y = 1.75 * scale;
   g.add(base);
 
-  // Shikhara (Curved Spire Tiers)
-  for (let i = 0; i < 4; i++) {
-    const w = (5.2 - i * 1.05) * scale;
-    const h = 2.4 * scale;
-    const tier = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), stoneMat);
-    tier.position.y = (5 + i * 2.2) * scale;
+  [[-2.8, -2.8], [2.8, -2.8], [-2.8, 2.8], [2.8, 2.8]].forEach(([px, pz]) => {
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.45 * scale, 0.55 * scale, 4.5 * scale, 8), mat);
+    pillar.position.set(px * scale, 5.5 * scale, pz * scale);
+    g.add(pillar);
+  });
+
+  // Curved Shikhara Tower
+  for (let i = 0; i < 5; i++) {
+    const w = (5.6 - i * 0.95) * scale;
+    const tier = new THREE.Mesh(new THREE.BoxGeometry(w, 2.1 * scale, w), mat);
+    tier.position.y = (8.2 + i * 2.0) * scale;
     g.add(tier);
   }
 
-  // Golden Kalash Finial
-  const kalash = new THREE.Mesh(new THREE.ConeGeometry(0.9 * scale, 2.2 * scale, 8), goldMat);
-  kalash.position.y = 14.2 * scale;
+  // Golden Kalash + Glowing Beacon
+  const kalash = new THREE.Mesh(new THREE.ConeGeometry(0.95 * scale, 2.4 * scale, 10), gold);
+  kalash.position.y = 18.8 * scale;
   g.add(kalash);
 
   g.position.set(x, 0, z);
   scene.add(g);
-  return { group: g, x, z, radius: 3.6 * scale, height: 14.5 * scale };
+  return { group: g, x, z, radius: 3.8 * scale, height: 18.5 * scale };
 }
 
-// World Objects
-let temples = [], coins = [], obstacles = [], rings = [], finishArch = null;
+// World Entities
+let temples = [], coins = [], obstacles = [], rings = [], lanterns = [], finishArch = null;
 
 function clearMap() {
   temples.forEach(t => scene.remove(t.group));
   coins.forEach(c => scene.remove(c.mesh));
   obstacles.forEach(o => scene.remove(o.mesh));
   rings.forEach(r => scene.remove(r.mesh));
+  lanterns.forEach(l => scene.remove(l.mesh));
   if (finishArch) scene.remove(finishArch);
-  temples = []; coins = []; obstacles = []; rings = []; finishArch = null;
+  temples = []; coins = []; obstacles = []; rings = []; lanterns = []; finishArch = null;
 }
 
-// Level State & Missions
-let currentLevel = 1;
-let selectedSeason = 1;
-let gameState = 'HOME'; // HOME, PULL, FLY, END
-let pullPower = 0; // 0 to 1
-let pullStartY = 0;
-let holding = false, steerInput = 0, lastPointerX = 0;
+// Level & Controls State
+let currentLevel = 1, selectedSeason = 1, gameState = 'HOME';
+let pullPower = 0, pullStartY = 0;
+let holding = false, steerAxis = 0, touchStartX = 0;
 let nitroActive = false, nitroFuel = 100;
 
-let pos = new THREE.Vector3(0, 13.5, 0);
+let pos = new THREE.Vector3(0, 14, 0);
 let vel = new THREE.Vector3(0, 0, 0);
-let missionTarget = 10, missionCount = 0, levelLength = 320;
+let missionTarget = 8, missionCount = 0, levelLength = 340;
 
 function buildLevel(lvl) {
   clearMap();
   currentLevel = lvl;
-  missionTarget = 6 + Math.floor(lvl * 1.5);
+  missionTarget = 6 + Math.floor(lvl * 1.4);
   missionCount = 0;
-  levelLength = 300 + lvl * 28;
+  levelLength = 320 + lvl * 25;
   nitroFuel = 100;
   nitroActive = false;
 
-  pos.set(0, 13.5, 0);
+  pos.set(0, 14, 0);
   vel.set(0, 0, 0);
   pullPower = 0;
+  steerAxis = 0;
 
-  // Populate Explore-Friendly Temple Valley
-  for (let z = -35; z > -levelLength + 30; z -= 26) {
-    // Left & Right scenic temples + occasional center temple to fly around
-    temples.push(createTemple(-16 - Math.random() * 8, z, 1.1 + Math.random() * 0.5));
-    temples.push(createTemple(16 + Math.random() * 8, z - 10, 1.1 + Math.random() * 0.5));
-    if (Math.random() > 0.55) {
-      temples.push(createTemple((Math.random() - 0.5) * 14, z - 5, 0.85));
+  for (let z = -38; z > -levelLength + 35; z -= 30) {
+    // Ghat Temples on Left & Right Banks
+    temples.push(createTemple(-21 - Math.random() * 5, z, 1.05 + Math.random() * 0.4));
+    temples.push(createTemple(21 + Math.random() * 5, z - 14, 1.05 + Math.random() * 0.4));
+
+    // Island Temple in River to weave around
+    if (Math.random() > 0.58) {
+      temples.push(createTemple((Math.random() - 0.5) * 14, z - 7, 0.78));
     }
 
-    // Coin Clusters (Exploration rewards)
+    // Floating Sky Lanterns (Visual beauty + gentle guide)
+    for (let k = 0; k < 2; k++) {
+      const lm = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.4, 0.3, 0.75, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffb703 })
+      );
+      lm.position.set((Math.random() - 0.5) * 32, 8 + Math.random() * 16, z - Math.random() * 20);
+      scene.add(lm);
+      lanterns.push({ mesh: lm, speedY: 0.4 + Math.random() * 0.4 });
+    }
+
+    // Coin Arcs
     const cx = (Math.random() - 0.5) * 20;
-    const cy = 9 + Math.random() * 11;
+    const cy = 9 + Math.random() * 10;
     for (let i = 0; i < 4; i++) {
       const cm = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.6, 0.6, 0.16, 16),
-        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xaa6600, emissiveIntensity: 0.5 })
+        new THREE.CylinderGeometry(0.65, 0.65, 0.18, 16),
+        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xb57c00, emissiveIntensity: 0.6 })
       );
       cm.rotation.x = Math.PI / 2;
-      cm.position.set(cx + Math.sin(i * 0.7) * 2, cy, z - i * 3.5);
+      cm.position.set(cx + Math.sin(i * 0.8) * 2.5, cy, z - i * 3.8);
       scene.add(cm);
       coins.push({ mesh: cm, taken: false });
     }
 
-    // Wind Boost Ring
+    // Glowing Wind Ring
     if (Math.random() > 0.45) {
       const rm = new THREE.Mesh(
-        new THREE.TorusGeometry(2.5, 0.18, 12, 28),
+        new THREE.TorusGeometry(2.6, 0.2, 12, 32),
         new THREE.MeshBasicMaterial({ color: 0x4cc9f0 })
       );
-      rm.position.set((Math.random() - 0.5) * 18, 12 + Math.random() * 8, z - 12);
+      rm.position.set((Math.random() - 0.5) * 18, 12 + Math.random() * 8, z - 14);
       scene.add(rm);
       rings.push({ mesh: rm, passed: false });
     }
 
-    // Moving Kites / Birds Obstacle
-    if (Math.random() > 0.4) {
+    // Kites / Birds Obstacle
+    if (Math.random() > 0.42) {
       const om = new THREE.Mesh(
         new THREE.OctahedronGeometry(1.15, 0),
-        new THREE.MeshStandardMaterial({ color: 0xff595e })
+        new THREE.MeshStandardMaterial({ color: 0xff4d6d })
       );
-      om.scale.set(1.2, 1.2, 0.2);
-      om.position.set((Math.random() - 0.5) * 18, 10 + Math.random() * 11, z - 8);
+      om.scale.set(1.25, 1.25, 0.2);
+      om.position.set((Math.random() - 0.5) * 18, 10 + Math.random() * 10, z - 10);
       scene.add(om);
       obstacles.push({ mesh: om, baseX: om.position.x, phase: Math.random() * 6 });
     }
   }
 
-  // Grand Temple Finish Arch at End of Level
+  // Grand Golden Torana Finish Gate
   finishArch = new THREE.Mesh(
-    new THREE.TorusGeometry(7.5, 0.5, 16, 40, Math.PI),
+    new THREE.TorusGeometry(8.5, 0.6, 16, 40, Math.PI),
     new THREE.MeshBasicMaterial({ color: 0xffd166 })
   );
   finishArch.position.set(0, 8, -levelLength);
@@ -450,7 +533,7 @@ function buildLevel(lvl) {
   document.getElementById('hudCoins').textContent = `🪙 ${save.coins}`;
 }
 
-// Screen Navigation
+// Screens & Navigation
 function showScreen(id) {
   ['homeScreen', 'levelScreen', 'upgradeScreen', 'settingsScreen', 'resultScreen'].forEach(s => {
     document.getElementById(s).classList.add('hidden');
@@ -463,8 +546,8 @@ function renderLevelGrid() {
   grid.innerHTML = '';
   const startLvl = selectedSeason === 1 ? 1 : 51;
   document.getElementById('seasonDesc').textContent = selectedSeason === 1
-    ? 'Season 1: Golden Temples (Levels 1-50)'
-    : 'Season 2: Himalayan Winds (Levels 51-100)';
+    ? 'Season 1: Golden Ghats & Temples (1-50)'
+    : 'Season 2: Himalayan Peaks (51-100)';
 
   for (let i = 0; i < 50; i++) {
     const lvlNum = startLvl + i;
@@ -473,9 +556,7 @@ function renderLevelGrid() {
     const done = lvlNum < save.unlockedLvl;
     cell.className = 'lvl-cell' + (unlocked ? '' : ' locked') + (done ? ' done' : '');
     cell.textContent = unlocked ? (i + 1) : '🔒';
-    if (unlocked) {
-      cell.onclick = () => startLevel(lvlNum);
-    }
+    if (unlocked) cell.onclick = () => startLevel(lvlNum);
     grid.appendChild(cell);
   }
 }
@@ -490,11 +571,7 @@ function startLevel(lvl) {
   gameState = 'PULL';
 }
 
-// UI Button Bindings
-document.getElementById('playNowBtn').onclick = () => {
-  renderLevelGrid();
-  showScreen('levelScreen');
-};
+document.getElementById('playNowBtn').onclick = () => { renderLevelGrid(); showScreen('levelScreen'); };
 document.getElementById('tabS1').onclick = () => {
   selectedSeason = 1;
   document.getElementById('tabS1').classList.add('active');
@@ -510,14 +587,11 @@ document.getElementById('tabS2').onclick = () => {
 };
 document.getElementById('backHomeFromLvl').onclick = () => showScreen('homeScreen');
 
-document.getElementById('openUpgradesBtn').onclick = () => {
-  updateUpgradeLabels();
-  showScreen('upgradeScreen');
-};
+document.getElementById('openUpgradesBtn').onclick = () => { updateUpgradeLabels(); showScreen('upgradeScreen'); };
 function updateUpgradeLabels() {
   document.getElementById('upgSling').textContent = `Slingshot Power (Lv ${save.slingLvl}) — 🪙 ${save.slingLvl * 30}`;
-  document.getElementById('upgWing').textContent = `Glide Lift & Control (Lv ${save.wingLvl}) — 🪙 ${save.wingLvl * 30}`;
-  document.getElementById('upgNitro').textContent = `Nitro Capacity (Lv ${save.nitroLvl}) — 🪙 ${save.nitroLvl * 30}`;
+  document.getElementById('upgWing').textContent = `Glide Lift & Turn (Lv ${save.wingLvl}) — 🪙 ${save.wingLvl * 30}`;
+  document.getElementById('upgNitro').textContent = `Nitro Tank (Lv ${save.nitroLvl}) — 🪙 ${save.nitroLvl * 30}`;
 }
 document.getElementById('upgSling').onclick = () => {
   let c = save.slingLvl * 30;
@@ -557,45 +631,56 @@ document.getElementById('menuFromResBtn').onclick = () => {
   showScreen('levelScreen');
 };
 
-// Nitro Button
 const nitroBtn = document.getElementById('nitroBtn');
 nitroBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (nitroFuel > 5) nitroActive = true; });
 nitroBtn.addEventListener('pointerup', (e) => { e.stopPropagation(); nitroActive = false; });
 
-// Touch / Pointer Controls (Pull Slingshot + Center-Aligned Flight)
+// FIXED STEERING: Hold & Slide Left/Right keeps turning smoothly!
 window.addEventListener('pointerdown', (e) => {
   if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
   holding = true;
   pullStartY = e.clientY;
-  lastPointerX = e.clientX;
-  if (gameState === 'FLY') playTone(300, 'sine', 0.08, 0.03);
+  touchStartX = e.clientX;
+  steerAxis = 0;
+  if (gameState === 'FLY') playTone(320, 'sine', 0.08, 0.03);
 });
 
 window.addEventListener('pointermove', (e) => {
   if (!holding) return;
   if (gameState === 'PULL') {
     const dy = Math.max(0, e.clientY - pullStartY);
-    pullPower = Math.min(1, dy / 160);
+    pullPower = Math.min(1, dy / 150);
     document.getElementById('meterFill').style.width = `${Math.round(pullPower * 100)}%`;
   } else if (gameState === 'FLY') {
-    const dx = (e.clientX - lastPointerX) / window.innerWidth;
-    steerInput = THREE.MathUtils.clamp(dx * 28 * save.sens, -1.5, 1.5);
-    lastPointerX = e.clientX;
+    // Continuous steering based on finger offset from touch-down point
+    const offset = (e.clientX - touchStartX) / (window.innerWidth * 0.25);
+    steerAxis = THREE.MathUtils.clamp(offset, -1.4, 1.4);
   }
 });
 
 window.addEventListener('pointerup', () => {
   if (gameState === 'PULL' && holding) {
-    const power = Math.max(0.25, pullPower);
-    const launchSpeed = (24 + power * 26) + save.slingLvl * 2;
-    vel.set(0, 4 + power * 5, -launchSpeed);
+    const power = Math.max(0.3, pullPower);
+    const launchSpeed = (25 + power * 26) + save.slingLvl * 2;
+    vel.set(0, 4.5 + power * 5, -launchSpeed);
     gameState = 'FLY';
     document.getElementById('pullPrompt').classList.add('hidden');
     document.getElementById('nitroBtn').classList.remove('hidden');
-    playTone(520, 'triangle', 0.25, 0.1);
+    playTone(540, 'triangle', 0.25, 0.1);
   }
   holding = false;
-  steerInput = 0;
+  steerAxis = 0;
+});
+
+// Keyboard fallback for testing
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') holding = true;
+  if (e.code === 'ArrowLeft') steerAxis = -1.2;
+  if (e.code === 'ArrowRight') steerAxis = 1.2;
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') holding = false;
+  if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') steerAxis = 0;
 });
 
 function finishLevel(won, reason) {
@@ -629,37 +714,40 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
+  // Animate Water Shimmer
+  waterTex.offset.y -= 0.15 * dt;
+
   if (gameState === 'HOME') {
-    glider.position.set(0, 14 + Math.sin(now * 0.003) * 0.6, 0);
-    glider.rotation.set(0, 0, Math.sin(now * 0.002) * 0.15);
-    camera.position.set(0, 16.5, 8);
-    camera.lookAt(0, 14, -20);
+    glider.position.set(0, 14.5 + Math.sin(now * 0.003) * 0.6, 0);
+    glider.rotation.set(0, 0, Math.sin(now * 0.002) * 0.18);
+    camera.position.set(0, 17, 8.5);
+    camera.lookAt(0, 14.5, -25);
   }
   else if (gameState === 'PULL') {
-    // Pull back visual feedback
-    glider.position.set(0, 13.5 - pullPower * 0.8, pullPower * 2.8);
+    glider.position.set(0, 14 - pullPower * 0.8, pullPower * 3.0);
     glider.rotation.set(pullPower * 0.35, 0, 0);
-    camera.position.set(0, 16.2, 8.5 + pullPower * 1.5);
-    camera.lookAt(0, 13.5, -20);
+    camera.position.set(0, 16.8, 9 + pullPower * 1.6);
+    camera.lookAt(0, 14, -25);
   }
   else if (gameState === 'FLY') {
-    // Hold = Glide/Climb up (with ceiling cap), Release = Dive down
-    const maxAltitude = 25;
+    // Hold = Glide/Climb up, Release = Smooth Dive
+    const maxAltitude = 26;
     if (holding) {
       if (pos.y < maxAltitude) {
-        vel.y += (15 + save.wingLvl * 1.5) * dt;
+        vel.y += (16 + save.wingLvl * 1.6) * dt;
       } else {
-        vel.y *= 0.85; // Smooth ceiling cap so plane stays in frame
+        vel.y *= 0.85;
       }
     } else {
-      vel.y -= 13.5 * dt; // Dive when released
+      vel.y -= 13.5 * dt;
     }
     vel.y = THREE.MathUtils.clamp(vel.y, -14, 12);
 
-    // Left / Right Exploration Steering
-    vel.x += steerInput * 36 * dt;
-    vel.x *= 0.90;
-    pos.x = THREE.MathUtils.clamp(pos.x + vel.x * dt, -26, 26);
+    // Smooth Continuous Left/Right Movement
+    const turnSpeed = (14 + save.wingLvl * 1.2) * (save.sens * 0.65);
+    const targetVx = steerAxis * turnSpeed;
+    vel.x += (targetVx - vel.x) * 8 * dt;
+    pos.x = THREE.MathUtils.clamp(pos.x + vel.x * dt, -24, 24);
 
     // Forward Speed + Nitro
     let speedMult = 1;
@@ -675,17 +763,21 @@ function animate(now) {
     pos.y += vel.y * dt;
     pos.z += vel.z * speedMult * dt;
 
-    // Keep Plane Center-Aligned in Camera View
+    // Glider Tilt & Banking
     glider.position.copy(pos);
     glider.rotation.x = THREE.MathUtils.clamp(vel.y * 0.04, -0.5, 0.45);
-    glider.rotation.z = THREE.MathUtils.clamp(-vel.x * 0.06, -0.65, 0.65);
+    glider.rotation.z = THREE.MathUtils.clamp(-vel.x * 0.045, -0.7, 0.7);
+    glider.rotation.y = THREE.MathUtils.clamp(-vel.x * 0.02, -0.3, 0.3);
 
-    camera.position.set(pos.x, pos.y + 2.8, pos.z + 8.5);
-    camera.lookAt(pos.x, pos.y + 0.5, pos.z - 22);
+    // Center-Aligned Camera with Slight Smooth Follow (so banking is clearly visible)
+    camera.position.x += (pos.x * 0.82 - camera.position.x) * 7 * dt;
+    camera.position.y += (pos.y + 2.9 - camera.position.y) * 8 * dt;
+    camera.position.z = pos.z + 8.8;
+    camera.lookAt(pos.x, pos.y + 0.4, pos.z - 24);
 
-    // Ground Crash
+    // Water Crash
     if (pos.y < 1.1) {
-      finishLevel(false, 'You touched the ground!');
+      finishLevel(false, 'You touched the river!');
       return;
     }
 
@@ -697,11 +789,14 @@ function animate(now) {
       }
     }
 
-    // Obstacles (Kites/Birds)
+    // Floating Lanterns
+    lanterns.forEach(l => { l.mesh.position.y += l.speedY * dt; });
+
+    // Obstacles
     for (let o of obstacles) {
       o.phase += 2.5 * dt;
       o.mesh.position.x = o.baseX + Math.sin(o.phase) * 2.5;
-      if (pos.distanceTo(o.mesh.position) < 1.5) {
+      if (pos.distanceTo(o.mesh.position) < 1.55) {
         finishLevel(false, 'Hit a flying Kite!');
         return;
       }
@@ -710,7 +805,7 @@ function animate(now) {
     // Wind Rings
     rings.forEach(r => {
       r.mesh.rotation.z += 2 * dt;
-      if (!r.passed && pos.distanceTo(r.mesh.position) < 2.8) {
+      if (!r.passed && pos.distanceTo(r.mesh.position) < 2.9) {
         r.passed = true;
         nitroFuel = Math.min(100, nitroFuel + 35);
         vel.z -= 4;
@@ -721,7 +816,7 @@ function animate(now) {
     // Coins
     coins.forEach(c => {
       c.mesh.rotation.z += 3.5 * dt;
-      if (!c.taken && pos.distanceTo(c.mesh.position) < 1.8) {
+      if (!c.taken && pos.distanceTo(c.mesh.position) < 1.9) {
         c.taken = true;
         c.mesh.visible = false;
         missionCount++;
@@ -732,7 +827,7 @@ function animate(now) {
       }
     });
 
-    // Finish Arch Check
+    // Finish Gate
     if (pos.z <= -levelLength) {
       if (missionCount >= missionTarget) {
         finishLevel(true, `Mission Complete (${missionCount}/${missionTarget} Coins)!`);
