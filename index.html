@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Paper Wind</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body {
+    background: #0d0b1a;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #ui {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px;
+  }
+  .hud {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .stat-box {
+    background: rgba(15, 12, 35, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 8px 14px;
+  }
+  .dist { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+  .coins { font-size: 16px; font-weight: 700; color: #ffd166; margin-top: 2px; }
+  .mult {
+    font-size: 18px; font-weight: 900; color: #4cc9f0;
+    transition: transform 0.15s ease;
+  }
+  .overlay {
+    pointer-events: auto;
+    margin: auto;
+    width: 100%; max-width: 360px;
+    background: rgba(18, 15, 40, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    padding: 24px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .hidden { display: none !important; }
+  h1 {
+    font-size: 32px; font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(135deg, #fff 20%, #ffd166 60%, #4cc9f0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .sub { font-size: 13px; color: #b8b5d0; margin-bottom: 18px; }
+  .upgrades { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .upg-btn {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 10px 14px;
+    color: #fff; cursor: pointer; text-align: left;
+  }
+  .upg-btn:active { transform: scale(0.98); }
+  .upg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .upg-title { font-size: 14px; font-weight: 700; }
+  .upg-lvl { font-size: 11px; color: #4cc9f0; }
+  .upg-cost {
+    background: #ffd166; color: #1a1423;
+    font-weight: 800; font-size: 12px;
+    padding: 5px 10px; border-radius: 10px;
+  }
+  .play-btn {
+    width: 100%; padding: 14px;
+    border: none; border-radius: 16px;
+    background: linear-gradient(135deg, #ff7b54, #ffb26b);
+    color: #161124; font-size: 18px; font-weight: 900;
+    letter-spacing: 0.8px; cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 123, 84, 0.45);
+  }
+  .play-btn:active { transform: scale(0.97); }
+  .summary {
+    display: flex; justify-content: space-around;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 12px; margin-bottom: 14px;
+  }
+  .sum-item span { display: block; font-size: 11px; color: #b8b5d0; }
+  .sum-item strong { font-size: 20px; color: #fff; }
+  #toast {
+    position: fixed; top: 24%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 22px; font-weight: 900; color: #4cc9f0;
+    text-shadow: 0 0 18px rgba(76, 201, 240, 0.9);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="ui">
+  <div class="hud">
+    <div class="stat-box">
+      <div class="dist" id="hudDist">0 m</div>
+      <div class="coins" id="hudCoins">🪙 0</div>
+    </div>
+    <div class="stat-box">
+      <div class="mult" id="hudMult">x1</div>
+    </div>
+  </div>
+
+  <div id="toast">NEAR MISS! +SPEED</div>
+
+  <!-- Start & Upgrade Screen -->
+  <div class="overlay" id="menuScreen">
+    <h1>PAPER WIND</h1>
+    <div class="sub">Hold screen to Dive • Release to Glide</div>
+    <div class="upgrades">
+      <button class="upg-btn" id="upgDive">
+        <div>
+          <div class="upg-title">Dive Speed</div>
+          <div class="upg-lvl" id="lvlDive">Level 1</div>
+        </div>
+        <div class="upg-cost" id="costDive">🪙 25</div>
+      </button>
+      <button class="upg-btn" id="upgGlide">
+        <div>
+          <div class="upg-title">Wing Lift</div>
+          <div class="upg-lvl" id="lvlGlide">Level 1</div>
+        </div>
+        <div class="upg-cost" id="costGlide">🪙 25</div>
+      </button>
+      <button class="upg-btn" id="upgCoin">
+        <div>
+          <div class="upg-title">Coin Value</div>
+          <div class="upg-lvl" id="lvlCoin">Level 1</div>
+        </div>
+        <div class="upg-cost" id="costCoin">🪙 30</div>
+      </button>
+    </div>
+    <button class="play-btn" id="startBtn">LAUNCH GLIDER</button>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div class="overlay hidden" id="overScreen">
+    <h1 id="overTitle">CRASHED!</h1>
+    <div class="sub">Close calls boost your speed & score</div>
+    <div class="summary">
+      <div class="sum-item"><span>DISTANCE</span><strong id="finalDist">0m</strong></div>
+      <div class="sum-item"><span>BEST</span><strong id="bestDist">0m</strong></div>
+      <div class="sum-item"><span>EARNED</span><strong id="earnedCoins" style="color:#ffd166">+0</strong></div>
+    </div>
+    <button class="play-btn" id="retryBtn">FLY AGAIN</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Save Data
+let save = JSON.parse(localStorage.getItem('paperWindSave')) || {
+  coins: 0, best: 0, diveLvl: 1, glideLvl: 1, coinLvl: 1
+};
+function persist() { localStorage.setItem('paperWindSave', JSON.stringify(save)); }
+
+// Simple Web Audio Synth
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function beep(freq, type, dur, vol = 0.08) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+
+// Game State
+let state = 'MENU';
+let holding = false;
+let distance = 0, runCoins = 0, mult = 1, multTimer = 0;
+let shake = 0, slowMo = 1;
+
+const player = {
+  x: 0, y: 0, vy: 0, speed: 5, angle: 0, trail: [], aura: 0
+};
+
+let buildings = [], kites = [], coins = [], bgTowers = [];
+
+function initWorld() {
+  player.x = W * 0.24;
+  player.y = H * 0.35;
+  player.vy = 0;
+  player.speed = 5.2;
+  player.angle = 0;
+  player.trail = [];
+  player.aura = 0;
+
+  distance = 0; runCoins = 0; mult = 1; multTimer = 0;
+  shake = 0; slowMo = 1;
+
+  buildings = []; kites = []; coins = []; bgTowers = [];
+  for (let i = 0; i < 12; i++) {
+    bgTowers.push({ x: i * 110, w: 70 + Math.random()*50, h: 120 + Math.random()*180 });
+  }
+  let bx = 0;
+  for (let i = 0; i < 8; i++) {
+    let bw = 110 + Math.random() * 90;
+    let bh = H * (0.22 + Math.random() * 0.24);
+    buildings.push({ x: bx, w: bw, h: bh, nearMissed: false, tank: Math.random() > 0.45 });
+    bx += bw + 35 + Math.random() * 55;
+  }
+}
+
+function showToast(txt) {
+  const t = document.getElementById('toast');
+  t.textContent = txt;
+  t.style.opacity = 1;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.style.opacity = 0, 750);
+}
+
+// Controls
+function setHold(val) {
+  holding = val;
+  if (val && state === 'PLAY') beep(180, 'sine', 0.12, 0.04);
+}
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.tagName !== 'BUTTON') setHold(true);
+});
+window.addEventListener('pointerup', () => setHold(false));
+window.addEventListener('keydown', (e) => { if (e.code === 'Space') setHold(true); });
+window.addEventListener('keyup', (e) => { if (e.code === 'Space') setHold(false); });
+
+// UI & Upgrades
+function updateUI() {
+  document.getElementById('hudCoins').textContent = `🪙 ${save.coins + runCoins}`;
+  document.getElementById('hudDist').textContent = `${Math.floor(distance)} m`;
+  const mEl = document.getElementById('hudMult');
+  mEl.textContent = `x${mult}`;
+  mEl.style.transform = mult > 1 ? 'scale(1.18)' : 'scale(1)';
+
+  const dCost = save.diveLvl * 25;
+  const gCost = save.glideLvl * 25;
+  const cCost = save.coinLvl * 30;
+
+  document.getElementById('lvlDive').textContent = `Level ${save.diveLvl}`;
+  document.getElementById('costDive').textContent = `🪙 ${dCost}`;
+  document.getElementById('upgDive').disabled = save.coins < dCost;
+
+  document.getElementById('lvlGlide').textContent = `Level ${save.glideLvl}`;
+  document.getElementById('costGlide').textContent = `🪙 ${gCost}`;
+  document.getElementById('upgGlide').disabled = save.coins < gCost;
+
+  document.getElementById('lvlCoin').textContent = `Level ${save.coinLvl}`;
+  document.getElementById('costCoin').textContent = `🪙 ${cCost}`;
+  document.getElementById('upgCoin').disabled = save.coins < cCost;
+}
+
+document.getElementById('upgDive').onclick = () => {
+  let c = save.diveLvl * 25;
+  if (save.coins >= c) { save.coins -= c; save.diveLvl++; persist(); updateUI(); beep(520, 'triangle', 0.15); }
+};
+document.getElementById('upgGlide').onclick = () => {
+  let c = save.glideLvl * 25;
+  if (save.coins >= c) { save.coins -= c; save.glideLvl++; persist(); updateUI(); beep(520, 'triangle', 0.15); }
+};
+document.getElementById('upgCoin').onclick = () => {
+  let c = save.coinLvl * 30;
+  if (save.coins >= c) { save.coins -= c; save.coinLvl++; persist(); updateUI(); beep(520, 'triangle', 0.15); }
+};
+
+function startGame() {
+  initWorld();
+  state = 'PLAY';
+  document.getElementById('menuScreen').classList.add('hidden');
+  document.getElementById('overScreen').classList.add('hidden');
+}
+document.getElementById('startBtn').onclick = startGame;
+document.getElementById('retryBtn').onclick = startGame;
+
+function crash() {
+  state = 'OVER';
+  shake = 14;
+  beep(110, 'sawtooth', 0.35, 0.12);
+  save.coins += runCoins;
+  if (Math.floor(distance) > save.best) save.best = Math.floor(distance);
+  persist();
+  document.getElementById('finalDist').textContent = `${Math.floor(distance)}m`;
+  document.getElementById('bestDist').textContent = `${save.best}m`;
+  document.getElementById('earnedCoins').textContent = `+${runCoins}`;
+  document.getElementById('overScreen').classList.remove('hidden');
+  updateUI();
+}
+
+function triggerNearMiss() {
+  mult = Math.min(8, mult + 1);
+  multTimer = 180;
+  player.speed = Math.min(13.5, player.speed + 0.85);
+  player.aura = 25;
+  slowMo = 0.45;
+  shake = 5;
+  beep(780, 'sine', 0.18, 0.09);
+  showToast(`NEAR MISS! x${mult}`);
+}
+
+// Main Loop
+function update() {
+  slowMo += (1 - slowMo) * 0.12;
+  if (shake > 0) shake *= 0.85;
+  if (player.aura > 0) player.aura--;
+
+  const dt = state === 'PLAY' ? slowMo : 0.4;
+
+  // Parallax BG
+  bgTowers.forEach(t => {
+    t.x -= player.speed * 0.25 * dt;
+    if (t.x + t.w < 0) t.x = W + 40;
+  });
+
+  if (state === 'MENU') {
+    player.y = H * 0.35 + Math.sin(Date.now() * 0.004) * 18;
+    player.angle = Math.cos(Date.now() * 0.004) * 0.15;
+    player.trail.push({ x: player.x, y: player.y });
+    if (player.trail.length > 22) player.trail.shift();
+    return;
+  }
+
+  if (state !== 'PLAY') return;
+
+  // Physics
+  const divePower = 0.48 + save.diveLvl * 0.04;
+  const glideLift = 0.17 - Math.min(0.07, save.glideLvl * 0.008);
+
+  if (holding) {
+    player.vy += divePower * dt;
+    player.speed = Math.min(14, player.speed + 0.06 * dt);
+  } else {
+    player.vy += (glideLift - player.speed * 0.012) * dt;
+    player.speed = Math.max(4.8, player.speed - 0.018 * dt);
+  }
+
+  player.vy = Math.max(-7.5, Math.min(9.5, player.vy));
+  player.y += player.vy * dt;
+  player.angle = Math.atan2(player.vy, player.speed * 1.4);
+
+  distance += (player.speed * 0.18) * dt;
+  if (multTimer > 0) {
+    multTimer -= dt;
+    if (multTimer <= 0) mult = 1;
+  }
+
+  // Trail
+  player.trail.push({ x: player.x, y: player.y });
+  player.trail.forEach(p => p.x -= player.speed * dt);
+  if (player.trail.length > 26) player.trail.shift();
+
+  // Ceiling bound
+  if (player.y < 30) { player.y = 30; player.vy = 1; }
+
+  // Buildings
+  buildings.forEach(b => {
+    b.x -= player.speed * dt;
+    const roofY = H - b.h;
+    if (player.x + 14 > b.x && player.x - 14 < b.x + b.w) {
+      if (player.y + 8 > roofY) {
+        crash();
+      } else if (!b.nearMissed && roofY - player.y < 42) {
+        b.nearMissed = true;
+        triggerNearMiss();
+      }
+    }
+  });
+
+  if (buildings[0].x + buildings[0].w < -50) {
+    buildings.shift();
+    const last = buildings[buildings.length - 1];
+    const bw = 110 + Math.random() * 100;
+    const bh = H * (0.20 + Math.random() * 0.28);
+    const nx = last.x + last.w + 40 + Math.random() * 65;
+    buildings.push({ x: nx, w: bw, h: bh, nearMissed: false, tank: Math.random() > 0.4 });
+
+    // Spawn Coin Arc
+    const arcY = H - bh - 75 - Math.random() * 90;
+    for (let i = 0; i < 5; i++) {
+      coins.push({ x: nx + i * 28, y: arcY - Math.sin((i/4)*Math.PI)*35, taken: false });
+    }
+    // Spawn Kite Obstacle
+    if (distance > 60 && Math.random() > 0.35) {
+      kites.push({
+        x: nx + bw * 0.6,
+        y: H * (0.16 + Math.random() * 0.26),
+        phase: Math.random() * 6,
+        nearMissed: false,
+        color: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4'][Math.floor(Math.random()*4)]
+      });
+    }
+  }
+
+  // Kites
+  kites.forEach(k => {
+    k.x -= player.speed * 1.15 * dt;
+    k.phase += 0.06 * dt;
+    const ky = k.y + Math.sin(k.phase) * 18;
+    const dx = player.x - k.x, dy = player.y - ky;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 22) crash();
+    else if (!k.nearMissed && dist < 56) {
+      k.nearMissed = true;
+      triggerNearMiss();
+    }
+  });
+  kites = kites.filter(k => k.x > -60);
+
+  // Coins
+  coins.forEach(c => {
+    c.x -= player.speed * dt;
+    if (!c.taken && Math.hypot(player.x - c.x, player.y - c.y) < 30) {
+      c.taken = true;
+      runCoins += save.coinLvl * mult;
+      beep(960, 'sine', 0.09, 0.06);
+    }
+  });
+  coins = coins.filter(c => !c.taken && c.x > -30);
+
+  updateUI();
+}
+
+function draw() {
+  ctx.save();
+  if (shake > 0.5) {
+    ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+  }
+
+  // Sunset Sky Gradient
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#1b1442');
+  sky.addColorStop(0.45, '#6b2d5c');
+  sky.addColorStop(0.78, '#f46b45');
+  sky.addColorStop(1, '#eea849');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // Sun
+  ctx.fillStyle = 'rgba(255, 230, 150, 0.28)';
+  ctx.beginPath(); ctx.arc(W * 0.72, H * 0.55, 95, 0, Math.PI * 2); ctx.fill();
+
+  // Distant Skyline
+  ctx.fillStyle = 'rgba(28, 18, 52, 0.45)';
+  bgTowers.forEach(t => ctx.fillRect(t.x, H - t.h, t.w, t.h));
+
+  // Foreground Rooftops
+  buildings.forEach(b => {
+    const y = H - b.h;
+    ctx.fillStyle = '#16112b';
+    ctx.fillRect(b.x, y, b.w, b.h);
+    // Neon roof rim
+    ctx.fillStyle = '#ff9e6d';
+    ctx.fillRect(b.x, y, b.w, 4);
+    // Water tank detail
+    if (b.tank) {
+      ctx.fillStyle = '#251d47';
+      ctx.fillRect(b.x + 16, y - 22, 24, 22);
+    }
+  });
+
+  // Kites
+  kites.forEach(k => {
+    const ky = k.y + Math.sin(k.phase) * 18;
+    // String
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(k.x, ky); ctx.lineTo(k.x - 45, H); ctx.stroke();
+    // Diamond Kite
+    ctx.save();
+    ctx.translate(k.x, ky);
+    ctx.rotate(Math.sin(k.phase) * 0.2);
+    ctx.fillStyle = k.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -16); ctx.lineTo(14, 0); ctx.lineTo(0, 16); ctx.lineTo(-14, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+
+  // Coins
+  coins.forEach(c => {
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(c.x, c.y, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 2; ctx.stroke();
+  });
+
+  // Wind Ribbon Trail
+  if (player.trail.length > 1) {
+    ctx.beginPath();
+    ctx.moveTo(player.trail[0].x, player.trail[0].y);
+    for (let i = 1; i < player.trail.length; i++) {
+      ctx.lineTo(player.trail[i].x, player.trail[i].y);
+    }
+    ctx.strokeStyle = player.aura > 0 ? 'rgba(76, 201, 240, 0.75)' : 'rgba(255, 255, 255, 0.42)';
+    ctx.lineWidth = player.aura > 0 ? 5 : 3;
+    ctx.stroke();
+  }
+
+  // Origami Paper Glider
+  ctx.save();
+  ctx.translate(player.x, player.y);
+  ctx.rotate(player.angle);
+  if (player.aura > 0) {
+    ctx.shadowColor = '#4cc9f0';
+    ctx.shadowBlur = 18;
+  }
+  // Upper wing
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(20, 0); ctx.lineTo(-16, -11); ctx.lineTo(-10, 0);
+  ctx.closePath(); ctx.fill();
+  // Lower fold
+  ctx.fillStyle = '#cbd5e1';
+  ctx.beginPath();
+  ctx.moveTo(20, 0); ctx.lineTo(-10, 0); ctx.lineTo(-14, 9);
+  ctx.closePath(); ctx.fill();
+  // Neon trim
+  ctx.strokeStyle = '#4cc9f0';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.restore();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+initWorld();
+updateUI();
+loop();
+</script>
+</body>
+</html>
